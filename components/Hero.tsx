@@ -157,7 +157,7 @@ const Hero: React.FC = () => {
         </motion.div>
 
         <motion.h1
-          className="text-6xl md:text-8xl font-extrabold tracking-tighter mb-4 text-white"
+          className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter mb-4 text-white"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
@@ -169,7 +169,7 @@ const Hero: React.FC = () => {
         </motion.h1>
 
         <motion.p
-          className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light"
+          className="text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light px-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
@@ -181,12 +181,12 @@ const Hero: React.FC = () => {
         </motion.p>
 
         {/* Floating Abstract Icons - Lightened colors for visibility */}
-        <div className="absolute top-1/2 left-10 hidden md:block opacity-40">
+        <div className="absolute top-1/2 left-10 hidden lg:block opacity-40">
           <motion.div animate={{ y: [0, -20, 0] }} transition={{ repeat: Infinity, duration: 4 }}>
              <Layers size={48} className="text-violet-400" />
           </motion.div>
         </div>
-        <div className="absolute top-1/3 right-10 hidden md:block opacity-40">
+        <div className="absolute top-1/3 right-10 hidden lg:block opacity-40">
           <motion.div animate={{ y: [0, 20, 0] }} transition={{ repeat: Infinity, duration: 5 }}>
              <Cpu size={48} className="text-radiantGold" />
           </motion.div>
@@ -196,14 +196,14 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="flex flex-col md:flex-row gap-4 justify-center items-center"
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full px-4 sm:px-0"
         >
             <button 
                 onClick={() => {
                   const el = document.getElementById('stack');
                   if(el) el.scrollIntoView({behavior: 'smooth'});
                 }}
-                className="group relative px-8 py-4 bg-white text-obsidian font-bold text-lg rounded-none overflow-hidden transition-all hover:bg-radiantGold hover:shadow-[0_0_20px_rgba(255,215,0,0.5)]"
+                className="w-full sm:w-auto group relative px-8 py-4 bg-white text-obsidian font-bold text-lg rounded-none overflow-hidden transition-all hover:bg-radiantGold hover:shadow-[0_0_20px_rgba(255,215,0,0.5)]"
             >
                 <span className="relative z-10">View Skills</span>
                 <div className="absolute inset-0 h-full w-full scale-0 rounded transition-all duration-300 group-hover:scale-100 group-hover:bg-radiantGold/100" />
@@ -213,7 +213,7 @@ const Hero: React.FC = () => {
                   const el = document.getElementById('contact');
                   if(el) el.scrollIntoView({behavior: 'smooth'});
                 }}
-                className="px-8 py-4 bg-transparent border border-white/20 text-white font-medium hover:bg-white/10 hover:border-white/40 transition-all backdrop-blur-sm"
+                className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 text-white font-medium hover:bg-white/10 hover:border-white/40 transition-all backdrop-blur-sm"
             >
                 Contact Me
             </button>

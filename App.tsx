@@ -43,11 +43,11 @@ function App() {
   }, []);
 
   const navItems = [
-    { id: 'hero', label: 'Start', color: 'bg-violet-500', glow: 'shadow-[0_0_20px_rgba(139,92,246,0.5)]' },
-    { id: 'experience', label: 'Experience', color: 'bg-radiantGold', text: 'text-obsidian', glow: 'shadow-[0_0_20px_rgba(255,215,0,0.5)]' },
-    { id: 'stack', label: 'Stack', color: 'bg-blue-500', glow: 'shadow-[0_0_20px_rgba(59,130,246,0.5)]' },
-    { id: 'services', label: 'Services', color: 'bg-pink-500', glow: 'shadow-[0_0_20px_rgba(236,72,153,0.5)]' },
-    { id: 'automation', label: 'Automation', color: 'bg-emeraldGreen', text: 'text-obsidian', glow: 'shadow-[0_0_20px_rgba(80,200,120,0.5)]' },
+    { id: 'hero', label: 'Start', color: 'bg-violet-500', glow: 'shadow-[0_0_20px_rgba(139,92,246,0.6)]' },
+    { id: 'experience', label: 'Experience', color: 'bg-radiantGold', text: 'text-obsidian', glow: 'shadow-[0_0_20px_rgba(255,215,0,0.6)]' },
+    { id: 'stack', label: 'Stack', color: 'bg-blue-500', glow: 'shadow-[0_0_20px_rgba(59,130,246,0.6)]' },
+    { id: 'services', label: 'Services', color: 'bg-pink-500', glow: 'shadow-[0_0_20px_rgba(236,72,153,0.6)]' },
+    { id: 'automation', label: 'Automation', color: 'bg-emeraldGreen', text: 'text-obsidian', glow: 'shadow-[0_0_20px_rgba(80,200,120,0.6)]' },
   ];
 
   const scrollToSection = (id: string) => {
@@ -65,24 +65,22 @@ function App() {
         style={{ scaleX }}
       />
 
-      {/* Navigation - Floating, Glassmorphic, Animated */}
-      <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-40 px-2 py-2 rounded-full bg-obsidian/80 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 w-[95%] md:w-auto max-w-3xl">
-        <div className="flex items-center justify-between md:justify-center gap-1 md:gap-2">
-            
-            {/* Mobile Brand (Hidden on Desktop to center nav items) */}
-            <div className="md:hidden font-bold text-lg tracking-tighter text-white pl-4 pr-2">
-                L<span className="text-violet-500">.</span>
-            </div>
-
-            <div className="flex gap-1 overflow-x-auto no-scrollbar scroll-smooth">
+      {/* Navigation - Optimized for Mobile */}
+      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 p-1.5 rounded-full bg-obsidian/85 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 w-[92%] md:w-auto max-w-2xl">
+        <div className="overflow-x-auto no-scrollbar flex items-center md:justify-center">
+            {/* Inner container to ensure flex behavior works well with scroll */}
+            <div className="flex gap-1 md:gap-2 px-1 min-w-full md:min-w-0 justify-between md:justify-center">
                 {navItems.map((item) => {
                     const isActive = activeSection === item.id;
                     return (
                         <button
                             key={item.id}
                             onClick={() => scrollToSection(item.id)}
-                            className={`relative px-4 py-2 rounded-full text-sm font-mono transition-colors duration-300 z-10 whitespace-nowrap
-                                ${isActive ? (item.text || 'text-white') : 'text-gray-400 hover:text-white'}
+                            className={`relative px-3 py-2 md:px-5 md:py-2.5 rounded-full text-xs md:text-sm font-mono transition-all duration-300 whitespace-nowrap flex-shrink-0
+                                ${isActive 
+                                    ? (item.text || 'text-white') + ' font-extrabold' 
+                                    : 'text-gray-400 hover:text-white font-medium'
+                                }
                             `}
                         >
                             {isActive && (
@@ -92,7 +90,7 @@ function App() {
                                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                                 />
                             )}
-                            <span className="relative z-10 font-bold tracking-wide">
+                            <span className={`relative z-10 tracking-wide ${isActive ? 'drop-shadow-sm' : ''}`}>
                                 {item.label.toUpperCase()}
                             </span>
                         </button>

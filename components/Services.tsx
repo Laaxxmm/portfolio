@@ -47,7 +47,7 @@ const services = [
 
 const Services: React.FC = () => {
     return (
-        <section id="services" className="py-24 px-6 bg-obsidian relative overflow-hidden">
+        <section id="services" className="py-24 px-4 sm:px-6 bg-obsidian relative overflow-hidden">
              {/* Background accents */}
              <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
                 <div className="absolute top-[20%] right-[-10%] w-[500px] h-[500px] bg-violet-900/10 rounded-full blur-[120px]" />
@@ -62,13 +62,13 @@ const Services: React.FC = () => {
                     transition={{ duration: 0.8 }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">What I Build</h2>
-                    <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">What I Build</h2>
+                    <p className="text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">
                         Tailored solutions bridging the gap between creative design and technical excellence.
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                     {services.map((service, index) => (
                         <motion.div
                             key={index}
@@ -77,21 +77,19 @@ const Services: React.FC = () => {
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1, duration: 0.6 }}
                             whileHover={{ y: -10, transition: { duration: 0.2 } }}
-                            className={`group p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all duration-300 ${service.border}`}
+                            className={`group p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all duration-300 ${service.border}`}
                         >
                             <div className={`p-4 rounded-xl bg-white/5 w-fit mb-6 ${service.color} ${service.bg} transition-colors ring-1 ring-white/10`}>
                                 <service.icon size={32} />
                             </div>
-                            <h3 className="text-xl font-bold text-white mb-3 group-hover:text-white transition-colors">{service.title}</h3>
+                            <h3 className="text-lg md:text-xl font-bold text-white mb-3 group-hover:text-white transition-colors">{service.title}</h3>
                             <p className="text-gray-400 text-sm leading-relaxed">
                                 {service.description}
                             </p>
                         </motion.div>
                     ))}
                     
-                    {/* Decorative placeholder card to fill grid if needed, or just let it flow naturally. 
-                        For 5 items, the last row will have 2 items centered if we use flex/grid tricks, 
-                        but standard grid alignment is also fine. */}
+                    {/* Decorative placeholder card to fill grid if needed, or just let it flow naturally. */}
                     <motion.div 
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
